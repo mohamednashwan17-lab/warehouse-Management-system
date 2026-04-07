@@ -1,0 +1,17 @@
+# FILE DESIGN: AnchorFlow System
+
+Database: `anchorflow.sqlite` (Embedded SQLite)
+
+## 1. USERS
+- **Columns**: `id` (PK), `username`, `email`, `password`, `created_at`
+- **Purpose**: Admin credentials & auth.
+
+## 2. INVENTORY
+- **Columns**: `id` (PK), `name`, `sku` (Unique), `category`, `quantity`, `price`, `created_at`
+- **Purpose**: Tracks products, stock levels, and pricing.
+
+## 3. SHIPMENTS
+- **Columns**: `id` (PK), `tracking_number` (Unique), `origin`, `destination`, `status`, `cost`, `created_at`
+- **Purpose**: Manages logistics, routing, and transit state.
+
+.\backend\php-bin\php.exe -S localhost:8000

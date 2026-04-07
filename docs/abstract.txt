@@ -1,0 +1,33 @@
+#####################################################################
+# PROJECT ABSTRACT: AnchorFlow Warehouse Management System (v3.0) #
+#####################################################################
+
+1. INTRODUCTION
+AnchorFlow is a modern, self-contained Warehouse Management System designed to provide administrators with an intuitive, hyper-fast interface for securely managing inventory logistics, stock valuation, and outgoing shipments. It is built as a complete portable environment without requiring heavy software installations (such as XAMPP or global database servers).
+
+2. ARCHITECTURE 
+The system operates on an efficient 3-file SPA (Single Page Application) paradigm:
+- Front-End (index.html): An all-encompassing HTML layer using JavaScript to dynamically generate views, fetch real-time data without page reloads, and present a seamless layout.
+- Back-End (api.php): A monolithic API that protects routes, manages secure user sessions, automates database structuring, and processes complex CRUD requests.
+- Database (anchorflow.sqlite): A portable SQLite data file ensuring zero-configuration persistence across environments.
+
+3. CORE FEATURES
+- Dashboard Analytics: Real-time oversight calculating total inventory units, total Rupee (₹) valuation, and active/pending shipments.
+- Authentication Module: Encrypted password hashing (BCRYPT) guaranteeing secure login and user account provisioning.
+- Inventory Management: Create, edit, and organize individual stock keeping units (SKUs) including granular low-stock visual alarm thresholds.
+- Shipment Tracking: Integrated lifecycle management handling logistics from warehouse origin to consumer destination, categorizing shipment status.
+- Functional Tools: On-demand "Export CSV" snapshot generation and fluid, dynamic search/filter capacities across entirely loaded datasets.
+
+4. UI/UX DESIGN
+AnchorFlow was iteratively refined using premium, modern UI principles. It operates on a dark-themed glassmorphism aesthetic, utilizing translucent backgrounds and horizontal top-bar navigation paradigms. The viewports employ fluid micro-animations, neon-highlight triggers, and dynamic responsive background logic which immerses the user in their data management environment.
+
+5. CONCLUSION
+Through combining portable backend execution algorithms and an asynchronous JavaScript framework, AnchorFlow provides an enterprise-ready warehouse tracking utility packaged into a remarkably robust, lightweight footprint.
+
+The AnchorFlow system incorporates several layers of modern web security to protect warehouse data and administrator access:
+
+Password Hashing: Plaintext passwords are never stored. The system uses PHP's native password_hash() implementing the highly secure BCRYPT algorithm to encrypt credentials before writing them to the database.
+Session Persistence: State is managed via secure, server-side PHP Sessions (session_start()). Upon successful login, an encrypted session ID is issued to track the authenticated user globally.
+API Route Protection: The backend (api.php) acts as a secure monolith. An authentication gateway ensures that any CRUD request (like reading inventory or altering shipments) halts immediately and returns an "Unauthorized" error if a valid session is not detected.
+SQL Injection Prevention: Database interactions utilize PDO (PHP Data Objects) Prepared Statements. By separating the SQL logic from the user-provided input, the system completely neutralizing SQL injection vulnerabilities.
+.\backend\php-bin\php.exe -S localhost:8000
